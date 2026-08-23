@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: code-server
-          image: ghcr.io/mandeepmails/homelab-code-server:bf468daf8f6c5756720805d0391bcee771123c98
+          image: ghcr.io/mandeepmails/homelab-code-server:ecd039b1769ca00bc92cbceca470e96dd4da13a5
           imagePullPolicy: Always
           env:
             - name: PUID
