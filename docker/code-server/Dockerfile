@@ -52,6 +52,17 @@ RUN npm install -g "@google/gemini-cli@${GEMINI_CLI_VERSION}" && gemini --versio
 RUN npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
     && claude --version
 
+# ------------------------------------------------------------
+# Antigravity CLI
+# ------------------------------------------------------------
+
+ARG ANTIGRAVITY_CLI_VERSION=1.1.19
+
+RUN curl -fsSL https://antigravity.google/cli/install.sh | bash \
+    && test -x /root/.local/bin/agy \
+    && install -m 0755 /root/.local/bin/agy /usr/local/bin/agy \
+    && test "$(agy --version)" = "${ANTIGRAVITY_CLI_VERSION}"
+
 # GitHub CLI
 RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
     | tee /usr/share/keyrings/githubcli-archive-keyring.gpg >/dev/null && \
