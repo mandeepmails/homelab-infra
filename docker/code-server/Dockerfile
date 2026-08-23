@@ -59,8 +59,8 @@ RUN npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
 ARG ANTIGRAVITY_CLI_VERSION=1.1.19
 
 RUN curl -fsSL https://antigravity.google/cli/install.sh | bash \
-    && test -x /root/.local/bin/agy \
-    && install -m 0755 /root/.local/bin/agy /usr/local/bin/agy \
+    && test -x /config/.local/bin/agy \
+    && install -m 0755 /config/.local/bin/agy /usr/local/bin/agy \
     && test "$(agy --version)" = "${ANTIGRAVITY_CLI_VERSION}"
 
 # GitHub CLI
