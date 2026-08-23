@@ -40,7 +40,7 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
     npm --version
 
 # Gemini CLI
-RUN npm install -g @google/gemini-cli@0.54.4
+RUN npm install -g @google/gemini-cli@0.56.0 && gemini --version
 
 # GitHub CLI
 RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
