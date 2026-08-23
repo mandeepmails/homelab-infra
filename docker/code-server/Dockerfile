@@ -3,6 +3,9 @@ FROM lscr.io/linuxserver/code-server:latest
 ENV DEBIAN_FRONTEND=noninteractive
 ENV HOMELAB_DEV_STAGE=stage1
 
+ARG GEMINI_CLI_VERSION=0.56.0
+ARG CLAUDE_CODE_VERSION=2.1.241
+
 # Base development tools
 RUN apt-get update && apt-get install -y \
     curl \
@@ -40,7 +43,14 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
     npm --version
 
 # Gemini CLI
-RUN npm install -g @google/gemini-cli@0.56.0 && gemini --version
+RUN npm install -g "@google/gemini-cli@${GEMINI_CLI_VERSION}" && gemini --version
+
+# ------------------------------------------------------------
+# Claude Code
+# ------------------------------------------------------------
+
+RUN npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
+    && claude --version
 
 # GitHub CLI
 RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
