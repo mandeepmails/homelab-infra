@@ -24,6 +24,8 @@ spec:
         repoURL: git@github.com:mandeepmails/homelab-infra.git
         targetRevision: main
         path: '{{path}}'
+        directory:
+          include: '{*.yaml,*.yml}'
 
       destination:
         server: https://kubernetes.default.svc
