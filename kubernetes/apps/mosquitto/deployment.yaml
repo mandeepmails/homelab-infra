@@ -26,15 +26,15 @@ spec:
           volumeMounts:
             - name: config
               mountPath: /mosquitto/config
+              readOnly: true
             - name: data
               mountPath: /mosquitto/data
             - name: log
               mountPath: /mosquitto/log
       volumes:
         - name: config
-          hostPath:
-            path: /mnt/8000SAM1/8000/docker/mqtt/mosquitto/config
-            type: Directory
+          configMap:
+            name: mosquitto-config
         - name: data
           hostPath:
             path: /mnt/8000SAM1/8000/docker/mqtt/mosquitto/data
