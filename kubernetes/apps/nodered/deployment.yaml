@@ -15,6 +15,19 @@ spec:
       labels:
         app: nodered
     spec:
+      initContainers:
+        - name: install-node-red-dependencies
+          image: nodered/node-red:latest
+          imagePullPolicy: Always
+          workingDir: /data
+          command:
+            - sh
+            - -c
+            - npm ci --omit=dev
+          volumeMounts:
+            - name: data
+              mountPath: /data
+
       containers:
         - name: nodered
           image: nodered/node-red:latest
