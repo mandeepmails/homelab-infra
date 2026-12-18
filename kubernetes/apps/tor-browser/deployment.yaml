@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tor-browser
+  namespace: tor-browser
+  labels:
+    app.kubernetes.io/name: tor-browser
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tor-browser
+
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tor-browser
+
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+
+      nodeSelector:
+        kubernetes.io/arch: amd64
+
+      containers:
+        - name: tor-browser
+          image: domistyle/tor-browser:latest
+          imagePullPolicy: Always
+
+          ports:
+            - name: web
+              containerPort: 5800
+              protocol: TCP
+
+          env:
+            - name: DISPLAY_WIDTH
+              value: "1600"
+
+            - name: DISPLAY_HEIGHT
+              value: "900"
+
+            - name: KEEP_APP_RUNNING
+              value: "1"
+
+            - name: TZ
+              value: Asia/Kolkata
+
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+
+            limits:
+              cpu: "2"
+              memory: 4Gi
+
+          startupProbe:
+            httpGet:
+              path: /
+              port: web
+            periodSeconds: 10
+            failureThreshold: 60
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: web
+            periodSeconds: 15
+            timeoutSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: web
+            periodSeconds: 30
+            timeoutSeconds: 5
+
+          volumeMounts:
+            - name: shared-memory
+              mountPath: /dev/shm
+
+      volumes:
+        - name: shared-memory
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi

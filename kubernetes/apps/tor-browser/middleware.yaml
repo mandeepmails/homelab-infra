@@ -1,0 +1,11 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: tor-browser-auth
+  namespace: tor-browser
+
+spec:
+  basicAuth:
+    secret: tor-browser-auth
+    removeHeader: true
+    realm: Tor Browser
